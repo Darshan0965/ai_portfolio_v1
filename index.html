@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DARSHAN S | Cinematic Portfolio</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.157/build/three.min.js"></script>
+
+<style>
+html,body{
+margin:0;
+background:#05010c;
+color:white;
+font-family:Inter;
+overflow-x:hidden;
+}
+
+/* ===== FLOWING TEXT ===== */
+.flow{
+background:linear-gradient(90deg,#22d3ee,#a855f7,#f43f5e,#22d3ee);
+background-size:400%;
+-webkit-background-clip:text;
+color:transparent;
+animation:flow 6s linear infinite;
+}
+@keyframes flow{to{background-position:400%}}
+
+/* ===== NAVBAR ===== */
+.nav-link{
+position:relative;
+padding:10px 18px;
+font-weight:500;
+}
+.nav-link::after{
+content:"";
+position:absolute;
+left:0;
+bottom:-6px;
+width:0;
+height:2px;
+background:#a855f7;
+transition:.4s;
+}
+.nav-link:hover::after{width:100%}
+
+/* ===== SKILL MODULES ===== */
+.skill{
+perspective:1800px;
+}
+.skill-inner{
+height:360px;
+transform-style:preserve-3d;
+transition:1.2s cubic-bezier(.2,.8,.2,1);
+}
+.skill.active .skill-inner{transform:rotateY(180deg)}
+
+.skill-face{
+position:absolute;
+inset:0;
+border-radius:22px;
+backface-visibility:hidden;
+background:linear-gradient(135deg,#070014,#0c0120);
+border:1px solid rgba(34,211,238,.35);
+overflow:hidden;
+}
+.skill-face::before{
+content:"";
+position:absolute;
+inset:-200%;
+background:linear-gradient(45deg,transparent,#22d3ee,transparent);
+animation:scan 6s linear infinite;
+}
+@keyframes scan{to{transform:translate(200%,200%)}}
+
+.skill-back{
+transform:rotateY(180deg);
+}
+
+/* ===== REVEAL ===== */
+.reveal{
+opacity:0;
+transform:translateY(60px);
+transition:1.2s;
+}
+.reveal.show{
+opacity:1;
+transform:none;
+}
+
+canvas{
+position:absolute;
+inset:0;
+z-index:-1;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= INTRO ================= -->
+<section id="intro" class="fixed inset-0 z-50 flex items-center justify-center cursor-pointer">
+<canvas id="introCanvas"></canvas>
+<div class="text-center space-y-6">
+<h1 class="text-7xl tracking-[.6em] flow">DARSHAN S</h1>
+<p class="text-purple-300 text-sm">
+Initializing Artificial Intelligence Core<br>
+Neural Architecture • Cognitive Models
+</p>
+<p class="text-purple-400 text-xs tracking-widest">
+CLICK ANYWHERE TO ENTER
+</p>
+</div>
+</section>
+
+<!-- ================= NAV ================= -->
+<nav id="nav" class="hidden fixed top-0 w-full z-40 backdrop-blur bg-black/60">
+<div class="max-w-7xl mx-auto px-14 py-4 flex justify-between items-center">
+<span class="flow tracking-widest text-lg">PORTFOLIO</span>
+<div class="flex gap-10 text-sm">
+<a class="nav-link flow" href="#home">Home</a>
+<a class="nav-link flow" href="#skills">Skills</a>
+<a class="nav-link flow">Projects</a>
+<a class="nav-link flow">Certificates</a>
+<a class="nav-link flow">Experience</a>
+<a class="nav-link flow">Contact</a>
+</div>
+</div>
+</nav>
+
+<main id="site" class="hidden">
+
+<!-- ================= HOME ================= -->
+<section id="home" class="min-h-screen pt-40 px-20 grid md:grid-cols-2 gap-24 items-center">
+
+<!-- REACTOR -->
+<div id="reactor" class="w-[520px] h-[520px] mx-auto"></div>
+
+<!-- TEXT -->
+<div>
+<h3 class="text-3xl flow mb-4">I AM DARSHAN S</h3>
+
+<h2 class="text-6xl flow mb-6">I build intelligent systems</h2>
+
+<p id="typing" class="text-3xl text-cyan-300 mb-6"></p>
+
+<p id="homeDesc" class="text-purple-300 leading-relaxed max-w-xl">
+I engineer intelligent, scalable, and cinematic digital systems that combine artificial
+intelligence, secure architectures, and immersive UI experiences. My work focuses on
+creating technology that feels alive, responsive, and future-ready.
+</p>
+
+<div class="flex gap-14 mt-10 text-cyan-300">
+<div><b>3+</b><br>Projects</div>
+<div><b>1.2K+</b><br>Followers</div>
+<div><b>2 Years</b><br>Experience</div>
+</div>
+</div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills" class="min-h-screen px-20 py-36">
+<h2 class="text-5xl flow mb-20">Technical Skills</h2>
+
+<div class="grid md:grid-cols-3 gap-16">
+
+<div class="skill reveal">
+<div class="skill-inner">
+<div class="skill-face p-8">
+<h3 class="text-3xl flow mb-4">C / C++</h3>
+<p class="text-purple-300">
+Low-level systems programming, performance-critical applications,
+memory control, and real-time logic used in production environments.
+</p>
+<p class="text-cyan-400 mt-8">Click to analyze</p>
+</div>
+<div class="skill-face skill-back p-8">
+<ul class="flow space-y-2 text-sm">
+<li>Pointers & Memory</li>
+<li>STL & Templates</li>
+<li>Multithreading</li>
+<li>Performance tuning</li>
+<li>System-level logic</li>
+<li>Real-world usage</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="skill reveal">
+<div class="skill-inner">
+<div class="skill-face p-8">
+<h3 class="text-3xl flow mb-4">Python</h3>
+<p class="text-purple-300">
+Rapid development language used for AI, automation, data processing,
+and backend services across multiple domains.
+</p>
+<p class="text-cyan-400 mt-8">Click to analyze</p>
+</div>
+<div class="skill-face skill-back p-8">
+<ul class="flow space-y-2 text-sm">
+<li>AI & ML workflows</li>
+<li>Automation scripts</li>
+<li>API development</li>
+<li>Data pipelines</li>
+<li>Clean architecture</li>
+<li>Production tools</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="skill reveal">
+<div class="skill-inner">
+<div class="skill-face p-8">
+<h3 class="text-3xl flow mb-4">Java / Spring Boot</h3>
+<p class="text-purple-300">
+Enterprise-grade backend development using scalable,
+secure, and modular architectures.
+</p>
+<p class="text-cyan-400 mt-8">Click to analyze</p>
+</div>
+<div class="skill-face skill-back p-8">
+<ul class="flow space-y-2 text-sm">
+<li>Spring Boot APIs</li>
+<li>Microservices</li>
+<li>JPA & Hibernate</li>
+<li>Security layers</li>
+<li>Concurrency</li>
+<li>Production systems</li>
+</ul>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+</main>
+
+<script>
+/* ===== INTRO PARTICLES ===== */
+const ic=document.getElementById("introCanvas"),ictx=ic.getContext("2d");
+ic.width=innerWidth;ic.height=innerHeight;
+const ps=[...Array(160)].map(()=>({x:Math.random()*ic.width,y:Math.random()*ic.height,v:1+Math.random()*2}));
+(function p(){
+ictx.clearRect(0,0,ic.width,ic.height);
+ps.forEach(o=>{o.y+=o.v;if(o.y>ic.height)o.y=0;
+ictx.fillStyle="#22d3ee";ictx.fillRect(o.x,o.y,2,6)});
+requestAnimationFrame(p);
+})();
+
+/* ===== INTRO ===== */
+intro.onclick=()=>{
+speechSynthesis.speak(new SpeechSynthesisUtterance(
+"Artificial intelligence core initialized. Welcome Darshan."
+));
+setTimeout(()=>{
+intro.remove();
+nav.classList.remove("hidden");
+site.classList.remove("hidden");
+femaleVoice();
+initReactor();
+},2200);
+};
+
+/* ===== FEMALE HOME VOICE ===== */
+function femaleVoice(){
+const v=speechSynthesis.getVoices().find(x=>x.name.toLowerCase().includes("female")||x.name.toLowerCase().includes("zira"));
+const u=new SpeechSynthesisUtterance(homeDesc.innerText);
+u.voice=v;u.rate=.85;speechSynthesis.speak(u);
+}
+
+/* ===== TYPING ===== */
+const roles=["Full Stack Developer","UI/UX Designer","Web Developer","Ethical Hacker"];
+let i=0,j=0,d=false;
+setInterval(()=>{
+typing.textContent=d?roles[i].slice(0,--j):roles[i].slice(0,++j);
+if(j===roles[i].length)d=true;
+if(j===0&&d){d=false;i=(i+1)%roles.length}
+},80);
+
+/* ===== REACTOR ===== */
+function initReactor(){
+const s=new THREE.Scene();
+const c=new THREE.PerspectiveCamera(45,1,.1,100);
+c.position.z=10;
+const r=new THREE.WebGLRenderer({alpha:true});
+r.setSize(520,520);
+reactor.appendChild(r.domElement);
+
+const t=new THREE.TextureLoader().load("images/profile.jpg");
+s.add(new THREE.Mesh(new THREE.PlaneGeometry(4,4),
+new THREE.MeshBasicMaterial({map:t})));
+
+for(let i=0;i<4;i++){
+s.add(new THREE.Mesh(
+new THREE.TorusGeometry(3+i*.4,.03,16,100),
+new THREE.MeshBasicMaterial({color:0x22d3ee})
+));
+}
+
+const cubes=[...Array(18)].map(()=>{
+const m=new THREE.Mesh(
+new THREE.BoxGeometry(.25,.25,.25),
+new THREE.MeshBasicMaterial({color:0xa855f7})
+);
+m.position.set((Math.random()-.5)*6,(Math.random()-.5)*6,(Math.random()-.5)*6);
+s.add(m);return m;
+});
+
+(function a(){
+s.children.forEach(o=>{if(o.geometry?.type==="TorusGeometry")o.rotation.y+=.01});
+cubes.forEach(c=>{c.rotation.x+=.02;c.rotation.y+=.02});
+r.render(s,c);requestAnimationFrame(a);
+})();
+}
+
+/* ===== SKILL INTERACTION ===== */
+document.querySelectorAll(".skill").forEach(s=>{
+s.onclick=()=>s.classList.toggle("active");
+});
+
+/* ===== REVEAL ===== */
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add("show")),{threshold:.3});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
